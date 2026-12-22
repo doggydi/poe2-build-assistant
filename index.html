@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PoE2 Builds">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <title>PoE 2 Build Assistant</title>
+</head>
+<body>
+  <header class="top">
+    <div class="eyebrow">PATH OF EXILE 2</div>
+    <h1>Build Assistant</h1>
+    <p>Подбор билдов по твоим предпочтениям</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Подбор персонажа</h2>
+      <label>Класс
+        <select id="class">
+          <option>Любой класс</option><option>Warrior</option><option>Monk</option>
+          <option>Ranger</option><option>Witch</option><option>Sorceress</option>
+          <option>Mercenary</option><option>Huntress</option><option>Druid</option>
+          <option>Templar</option><option>Shadow</option>
+        </select>
+      </label>
+      <label>Стиль игры
+        <select id="style">
+          <option>Заклинания</option><option>Дальний бой</option><option>Ближний бой</option>
+          <option>Призыватели</option><option>Яды / состояния</option><option>Защита / танк</option>
+        </select>
+      </label>
+      <label>Бюджет
+        <select id="budget"><option>Бюджетный</option><option>Средний</option><option>Без ограничений</option></select>
+      </label>
+      <label>Максимальная сложность: <b id="difficultyValue">3/5</b>
+        <input id="difficulty" type="range" min="1" max="5" value="3">
+      </label>
+      <button id="find">Подобрать билды</button>
+    </section>
+
+    <section class="section-head">
+      <h2>Рекомендации</h2><span id="count">0</span>
+    </section>
+    <div id="results" class="results">
+      <div class="empty">Каталог пока пуст. Импортируй JSON с гайдами ниже.</div>
+    </div>
+
+    <section class="panel">
+      <h2>Импорт каталога билдов</h2>
+      <p class="muted">Выбери JSON-файл с гайдами. Данные сохранятся на этом устройстве.</p>
+      <input id="jsonFile" type="file" accept=".json,application/json">
+      <button class="secondary" id="clear">Очистить импортированные данные</button>
+      <p id="status" class="muted" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Источники гайдов</h2>
+      <div class="source"><a href="https://mobalytics.gg/poe-2" target="_blank" rel="noopener">Mobalytics</a><span>Гайды и билды</span></div>
+      <div class="source"><a href="https://maxroll.gg/poe2" target="_blank" rel="noopener">Maxroll</a><span>Руководства по прокачке</span></div>
+      <div class="source"><a href="https://poe2db.tw/" target="_blank" rel="noopener">PoE2DB</a><span>База игровых данных</span></div>
+      <div class="source"><a href="https://poe.ninja/poe2/builds" target="_blank" rel="noopener">poe.ninja</a><span>Статистика персонажей</span></div>
+    </section>
+  </main>
+  <nav class="bottom"><span>Подбор</span><span>Локальные данные</span><span>Источники</span></nav>
+  <script src="./app.js"></script>
+</body>
+</html>
